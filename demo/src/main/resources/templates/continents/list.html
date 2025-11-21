@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<link th:href="@{style.css}" rel="stylesheet">
+<title>Continents List</title>
+</head>
+<body>
+<div th:replace="fragments/header ::header"></div>
+<h2>Continents List</h2>
+<table>
+	<tr>
+		<th>id</th>
+		<th>Continent Name</th>
+	</tr>
+	<hr>
+	<tr th:each="continent : ${continents}">
+		<td th:text="${continent.id}"></td>
+		<td th:text="${continent.name}"></td>
+		<td><a th:href="@{/continents/edit/{id}(id=${continent.id})}">EDIT</a></td>
+		<td><a th:href="@{/continents/delete/{id}(id=${continent.id})}">DELETE</a></td>
+		<hr>
+	</tr>
+</table>
+<a th:href="@{/continents/new}">ADD new Continent</a>
+<div th:replace="fragments/footer ::footer"></div>
+</body>
+</html>
